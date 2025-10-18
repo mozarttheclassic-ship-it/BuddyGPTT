@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Buddy Chatroom 🤗</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Comic Sans MS", "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ffb6f9, #ffc6e5, #fff0f7);
+    background-attachment: fixed;
+    overflow: hidden;
+  }
+
+  .hidden { display: none; }
+
+  /* Loading Screen */
+  #loading {
+    text-align: center;
+    padding-top: 150px;
+    font-size: 1.2rem;
+    color: #ff66b3;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  #loading pre {
+    color: #ff85c1;
+  }
+
+  /* Rules Popup */
+  #rules {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    width: 80%;
+    max-width: 400px;
+    margin: 120px auto;
+    box-shadow: 0 4px 20px rgba(255, 0, 128, 0.3);
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  #rules h2 {
+    color: #ff66b3;
+  }
+
+  #rules ul {
+    list-style-type: none;
+    padding: 0;
+    color: #ff3399;
+    font-weight: bold;
+  }
+
+  #rules button {
+    margin-top: 20px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff66b3;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #rules button:hover {
+    background: #ff3385;
+  }
+
+  /* Chat Container */
+  #chatroom {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    justify-content: space-between;
+  }
+
+  header {
+    background: #ff66b3;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.5em;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    animation: popIn 0.3s ease;
+    word-wrap: break-word;
+  }
+
+  .user {
+    align-self: flex-end;
+    background: #b3e5fc;
+    color: #004d80;
+  }
+
+  .buddy {
+    align-self: flex-start;
+    background: #ffc1e3;
+    color: #800040;
+  }
+
+  footer {
+    background: #ffe6f3;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  #options button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    background: #ff85c1;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #options button:hover {
+    background: #ff66b3;
+  }
+
+  #input-area {
+    display: flex;
+    gap: 10px;
+  }
+
+  #input-area input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid #ff99cc;
+    outline: none;
+  }
+
+  #input-area button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff66b3;
+    color: white;
+    cursor: pointer;
+  }
+
+  #input-area button:hover {
+    background: #ff3385;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <!-- Rules Screen -->
+  <div id="rules">
+    <h2>💖 BuddyGPT Chatroom Rules 💖</h2>
+    <ul>
+      <li>1️⃣ Be kind 💕</li>
+      <li>2️⃣ Be respectful 🌈</li>
+      <li>3️⃣ No sensitive topics 🚫</li>
+      <li>4️⃣ Respect Buddy and yourself 🤗</li>
+      <li>5️⃣ Follow ChatGPT’s guidelines 📜</li>
+    </ul>
+    <button onclick="showLoading()">I Agree 👍</button>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading" class="hidden">
+    <p>BuddyGPT is waking up~ Please wait 💫</p>
+    <pre>(\_/)   (\_/)
+(•ᴗ•)  (•ᴗ•) < "I love you, Friend!!"
+ /💖\   /💖\</pre>
+  </div>
+
+  <!-- Chatroom -->
+  <div id="chatroom" class="hidden">
+    <header>🤗 Buddy Chatroom 🤗</header>
+    <div class="chat-box" id="chatBox"></div>
+
+    <footer>
+      <div id="options">
+        <button>💡 Think</button>
+        <button>🎨 Create Image</button>
+        <button>💬 Help</button>
+      </div>
+      <div id="input-area">
+        <input type="text" id="userInput" placeholder="Type something cute..." />
+        <button onclick="sendMessage()">Send 💖</button>
+      </div>
+    </footer>
+  </div>
+
+  <audio id="boing" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+  <script>
+    const rules = document.getElementById("rules");
+    const loading = document.getElementById("loading");
+    const chatroom = document.getElementById("chatroom");
+    const chatBox = document.getElementById("chatBox");
+    const input = document.getElementById("userInput");
+    const boing = document.getElementById("boing");
+
+    function showLoading() {
+      rules.classList.add("hidden");
+      loading.classList.remove("hidden");
+      setTimeout(() => {
+        loading.classList.add("hidden");
+        chatroom.classList.remove("hidden");
+        addBuddyMessage("Yay XD Buddy has woken up! 🤗 Say hi to Buddy :D");
+      }, 3500);
+    }
+
+    function addBuddyMessage(text) {
+      const div = document.createElement("div");
+      div.className = "bubble buddy";
+      div.innerText = text;
+      chatBox.appendChild(div);
+      boing.play();
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function addUserMessage(text) {
+      const div = document.createElement("div");
+      div.className = "bubble user";
+      div.innerText = text;
+      chatBox.appendChild(div);
+      boing.play();
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      addUserMessage(text);
+      input.value = "";
+
+      // Wait for your server.js API connection later 💖
+      addBuddyMessage("Hmm~ Buddy is thinking about your message! 🤔✨ (API not connected yet)");
+    }
+  </script>
+</body>
+</html>

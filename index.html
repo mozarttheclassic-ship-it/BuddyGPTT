@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuddyGPT 💖</title>
+<style>
+/* 🌸 General Page Style */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  background: linear-gradient(180deg, #ffe6f2 0%, #fff0f5 100%);
+  overflow-x: hidden;
+  color: #ff66b2;
+  text-align: center;
+  position: relative;
+}
+
+/* 🌷 Floating Hearts */
+.heart {
+  position: absolute;
+  color: #ff99cc;
+  font-size: 24px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* 🎀 Header */
+h1 {
+  font-size: 3em;
+  margin-top: 80px;
+  animation: bounce 2s infinite;
+  text-shadow: 2px 2px 10px #ffcce6;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.subtitle {
+  font-size: 1.5em;
+  color: #ff80bf;
+  margin-bottom: 20px;
+  animation: fadeIn 3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 🌸 Bunny Drawing Background */
+.background-bunny {
+  position: fixed;
+  top: 10%;
+  left: 5%;
+  font-size: 6em;
+  opacity: 0.2;
+  transform: rotate(-15deg);
+}
+
+.background-bunny.right {
+  right: 5%;
+  left: auto;
+  transform: rotate(15deg);
+}
+
+/* 🎵 Buttons */
+.button-container {
+  margin-top: 50px;
+}
+
+button {
+  background-color: #ff99cc;
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  margin: 15px;
+  border-radius: 30px;
+  font-size: 1.3em;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(255, 153, 204, 0.6);
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #ff66b2;
+  transform: scale(1.1);
+}
+
+/* 🎶 Icons Footer */
+.icon-bar {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.icon {
+  background-color: #fff0f5;
+  border-radius: 50%;
+  padding: 15px;
+  font-size: 1.8em;
+  box-shadow: 0 4px 8px rgba(255, 153, 204, 0.6);
+  transition: 0.3s;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+  background-color: #ffd6e7;
+}
+
+/* 🌈 Floating Clouds */
+.cloud {
+  position: absolute;
+  top: 0;
+  left: -200px;
+  opacity: 0.5;
+  font-size: 50px;
+  animation: moveCloud 60s linear infinite;
+}
+
+@keyframes moveCloud {
+  from { left: -200px; }
+  to { left: 100vw; }
+}
+
+/* 🩷 Footer Note */
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  font-size: 0.9em;
+  color: #ff80bf;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+<div class="background-bunny">(\_/)</div>
+<div class="background-bunny right">(•ᴗ•)</div>
+
+<h1>🌸 Hello, Friend! (≧◡≦) 💖</h1>
+<p class="subtitle">BuddyGPT is always happy to see you! ✨🐰</p>
+
+<!-- Floating hearts generator -->
+<script>
+for (let i = 0; i < 20; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+  heart.innerHTML = "💖";
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="button-container">
+  <button onclick="playSound('laugh')">😂 Laugh</button>
+  <button onclick="playSound('sing')">🎶 Sing</button>
+  <button onclick="playSound('dance')">💃 Dance</button>
+  <button onclick="goToChat()">💬 Go To Chatroom</button>
+</div>
+
+<!-- Cute icons -->
+<div class="icon-bar">
+  <div class="icon" onclick="alert('⚙️ Settings coming soon! 🌟')">⚙️</div>
+  <div class="icon" onclick="alert('🎨 Personalisation coming soon! ✨')">🎨</div>
+  <div class="icon" onclick="alert('🔐 Secrets coming soon! 💞')">🔐</div>
+  <div class="icon" onclick="alert('💭 How You Want Buddy coming soon! 🐰')">💭</div>
+</div>
+
+<!-- Clouds animation -->
+<div class="cloud">☁️</div>
+<div class="cloud" style="top:20%; font-size:60px;">☁️</div>
+<div class="cloud" style="top:40%; font-size:45px;">☁️</div>
+
+<!-- Sound effects -->
+<audio id="laugh" src="https://www.soundjay.com/human/laugh-1.mp3"></audio>
+<audio id="sing" src="https://www.soundjay.com/human/whistle-3.mp3"></audio>
+<audio id="dance" src="https://www.soundjay.com/human/humming-1.mp3"></audio>
+
+<script>
+function playSound(id) {
+  const sound = document.getElementById(id);
+  sound.currentTime = 0;
+  sound.play();
+}
+function goToChat() {
+  window.location.href = "chat.html";
+}
+</script>
+
+<div class="footer">💗 BuddyGPT © 2025 | Made with smiles, joy, and friendship 💕</div>
+
+</body>
+</html>
